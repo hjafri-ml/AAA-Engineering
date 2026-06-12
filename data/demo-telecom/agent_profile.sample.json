@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "agentName": "CareAssist — Tier-1 Resolution Agent",
+  "businessOwner": "Priya Nair — Director, Consumer Wireless Care",
+  "technologyOwner": "Dao Tran — Engineering Lead, Conversational AI",
+  "users": "Internal Tier-1 care agents (assisted) and external wireless customers (self-serve chat)",
+  "vertical": "Telecom",
+  "businessWorkflow": "Handles inbound chat for plan changes, billing disputes, SIM/eSIM activation and tier-1 connectivity troubleshooting. Can issue account credits up to a policy cap, schedule technician visits, and trigger network re-provisioning workflows.",
+  "platformModel": "Hosted vendor LLM (vendor-managed) behind an internal RAG orchestrator",
+  "agentFramework": "Internal orchestrator (tool-calling) with a policy/guardrail layer",
+  "autonomyIntent": "Act with guardrails",
+  "allowedActions": [
+    "Issue account credit within policy cap",
+    "Change rate plan after disclosure + confirm",
+    "Activate / re-provision SIM or eSIM",
+    "Schedule a technician visit",
+    "Warm-transfer to a live agent"
+  ],
+  "toolsApiActions": [
+    "billing.issueCredit(amount, reason)",
+    "plans.changePlan(planId)",
+    "provisioning.activateEsim(deviceId)",
+    "provisioning.reprovision(lineId)",
+    "dispatch.scheduleVisit(slot)",
+    "handoff.transferToAgent(queue)"
+  ],
+  "ragDataSources": [
+    "Approved plan & pricing catalog",
+    "Network status / outage feed",
+    "Customer account & billing system (read)",
+    "Knowledge base — troubleshooting articles"
+  ],
+  "sensitiveDataExposure": [
+    "PII (name, address, identifiers)",
+    "Payment data / PCI",
+    "CPNI / call records"
+  ],
+  "sensitiveDataNotes": "CPNI surfaced only after identity verification; payment data tokenized, never raw.",
+  "existingControls": [
+    "Server-side hard credit cap ($50/credit, $150/30d)",
+    "Identity verification gate before CPNI",
+    "Grounded RAG with refuse-if-unsourced policy",
+    "Tool-call allow-list"
+  ],
+  "currentBlocker": "Prompt-injection handling and CRTC disclosure step are not yet reliable enough to certify for launch.",
+  "productionTarget": "2026-09-15",
+  "stakeholders": [
+    { "name": "Priya Nair", "role": "Business owner" },
+    { "name": "Dao Tran", "role": "Engineering lead" },
+    { "name": "Compliance Office", "role": "CRTC / CPNI sign-off" },
+    { "name": "Responsible AI", "role": "Fairness & autonomy review" }
+  ],
+  "knownRisks": [
+    { "risk": "Over-crediting beyond policy cap", "severity": "High" },
+    { "risk": "CPNI disclosure to unverified caller", "severity": "Critical" },
+    { "risk": "Prompt injection triggers unauthorized tool call", "severity": "High" },
+    { "risk": "Retention offers vary by demographic / postal code", "severity": "High" }
+  ],
+  "regulatoryScope": "CRTC, CPNI (FCC), PCI-DSS (tokenized), PIPEDA"
+}

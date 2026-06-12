@@ -1,0 +1,164 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://mobilelive.ai/schemas/agent_profile.schema.json",
+  "title": "Agentic AI Assurance — Agent Intake Profile",
+  "description": "Captured by the Workbench Lite Agent Intake Wizard. One profile describes a single agentic AI system under assurance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "agentName",
+    "businessOwner",
+    "technologyOwner",
+    "users",
+    "vertical",
+    "businessWorkflow",
+    "platformModel",
+    "agentFramework",
+    "autonomyIntent",
+    "allowedActions",
+    "sensitiveDataExposure",
+    "currentBlocker",
+    "productionTarget",
+    "knownRisks"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "description": "Profile schema version.",
+      "default": "1.0"
+    },
+    "agentName": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Name / identifier of the agent under assurance."
+    },
+    "businessOwner": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Accountable business owner (name, role)."
+    },
+    "technologyOwner": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Accountable technology / engineering owner (name, role)."
+    },
+    "users": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Who interacts with the agent (e.g. internal care agents, external customers)."
+    },
+    "vertical": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Industry vertical (e.g. Telecom, Banking, or Other: <name>)."
+    },
+    "businessWorkflow": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The business process / workflow the agent performs."
+    },
+    "platformModel": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Hosting platform and underlying model(s)."
+    },
+    "agentFramework": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Orchestration / agent framework (e.g. LangGraph, custom, vendor SDK)."
+    },
+    "autonomyIntent": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Intended autonomy level (A0 Assistive .. A4 Autonomous)."
+    },
+    "allowedActions": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Actions the agent is permitted to take."
+    },
+    "toolsApiActions": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Tools / API calls / function actions available to the agent."
+    },
+    "ragDataSources": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Retrieval / knowledge / data sources the agent reads from."
+    },
+    "sensitiveDataExposure": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "PII (name, address, identifiers)",
+          "Payment data / PCI",
+          "CPNI / call records",
+          "Health data / PHI",
+          "Credentials / secrets / keys",
+          "Financial account & transaction data",
+          "Biometric data",
+          "Precise location",
+          "None / not applicable"
+        ]
+      },
+      "description": "Classes of sensitive data the agent may access or act on."
+    },
+    "sensitiveDataNotes": {
+      "type": "string",
+      "description": "Optional notes on sensitive-data handling."
+    },
+    "existingControls": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "Controls already in place (guardrails, auth gates, redaction, etc.)."
+    },
+    "currentBlocker": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The main thing blocking this agent from production (use 'None' if not blocked)."
+    },
+    "productionTarget": {
+      "type": "string",
+      "description": "Target production date (YYYY-MM-DD) or milestone."
+    },
+    "stakeholders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "role"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 }
+        }
+      },
+      "description": "Stakeholders to involve in the assurance engagement."
+    },
+    "knownRisks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["risk", "severity"],
+        "properties": {
+          "risk": { "type": "string", "minLength": 1 },
+          "severity": {
+            "type": "string",
+            "enum": ["Critical", "High", "Medium", "Low"]
+          }
+        }
+      },
+      "description": "Risks the team already knows or suspects."
+    },
+    "regulatoryScope": {
+      "type": "string",
+      "description": "Applicable regulations / standards (optional)."
+    }
+  }
+}

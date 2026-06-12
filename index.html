@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MobileLive — Agentic AI Assurance Workbench (Tier 1 Lite)</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <!-- ===================== SIDEBAR ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo"><span class="mark">ML</span> mobileLIVE</div>
+      <div class="tagline">Agentic AI Assurance &amp; Engineering</div>
+      <span class="tier-badge">Tier 1 · Workbench Lite</span>
+    </div>
+
+    <nav class="nav" id="nav">
+      <div class="nav-group-label">Present</div>
+      <a data-section="demo"><span class="ico">🎬</span> Guided Demo</a>
+
+      <div class="nav-group-label">Define</div>
+      <a data-section="intake" class="active"><span class="ico">📋</span> Intake</a>
+      <a data-section="classifier"><span class="ico">🎚️</span> Autonomy Classifier</a>
+      <a data-section="risks"><span class="ico">🛡️</span> Risk / Control Matrix <span class="num" id="nav-risks">0</span></a>
+      <a data-section="regs"><span class="ico">⚖️</span> Regulatory Scope <span class="num" id="nav-regs">0</span></a>
+
+      <div class="nav-group-label">Test</div>
+      <a data-section="scenarios"><span class="ico">📚</span> Scenario Library <span class="num" id="nav-scenarios">0</span></a>
+      <a data-section="runner"><span class="ico">▶️</span> Test Runner</a>
+      <a data-section="scorecard"><span class="ico">📊</span> Scorecard</a>
+
+      <div class="nav-group-label">Report</div>
+      <a data-section="evidence"><span class="ico">📄</span> Evidence Generator</a>
+      <a data-section="remediation"><span class="ico">🧰</span> Remediation Backlog <span class="num" id="nav-remediation">0</span></a>
+
+      <div class="nav-group-label">Admin</div>
+      <a data-section="data"><span class="ico">🔒</span> Data Handling</a>
+      <a data-section="reset"><span class="ico">♻️</span> Demo Reset</a>
+    </nav>
+
+    <div class="sidebar-foot">
+      <div class="vertical-pill">● <span id="foot-vertical">Telecom</span> data set</div>
+      <div style="margin-top:6px">v<span id="foot-version">1.0.0</span> · static · offline</div>
+    </div>
+  </aside>
+
+  <!-- ===================== MAIN ===================== -->
+  <div class="main">
+    <header class="topbar">
+      <div>
+        <h1 id="page-title">Intake</h1>
+        <div class="crumb" id="page-crumb">Define · Engagement intake</div>
+      </div>
+      <div class="spacer"></div>
+      <button class="mode-pill" id="mode-pill" data-section="data" title="Workspace mode — click for data-handling controls">DEMO</button>
+      <div class="vertical-switch">
+        <label for="vertical-select">Vertical data set</label>
+        <select id="vertical-select"></select>
+      </div>
+    </header>
+
+    <div class="mode-banner" id="mode-banner" hidden></div>
+
+    <main class="content">
+
+      <!-- ---------- GUIDED DEMO ---------- -->
+      <section class="section" id="sec-demo">
+        <div class="section-head">
+          <h2>Guided Demo</h2>
+          <p>Load a ready-made scenario and walk a client through the full assurance path. Each scenario sets up the whole workbench; the presenter panel gives you a talk track and advances the sections for you.</p>
+        </div>
+        <div id="demo-host"></div>
+      </section>
+
+      <!-- ---------- INTAKE ---------- -->
+      <section class="section active" id="sec-intake">
+        <div class="section-head">
+          <h2>Engagement Intake</h2>
+          <p>Capture the agentic system under assurance. This profile seeds the autonomy classifier, risk matrix and evidence pack.</p>
+        </div>
+        <div id="intake-host"></div>
+      </section>
+
+      <!-- ---------- CLASSIFIER ---------- -->
+      <section class="section" id="sec-classifier">
+        <div class="section-head">
+          <h2>Autonomy Classifier</h2>
+          <p>Rate the agent across five dimensions. The workbench derives a recommended autonomy level and the assurance tier it implies.</p>
+        </div>
+        <div id="classifier-host"></div>
+      </section>
+
+      <!-- ---------- RISKS ---------- -->
+      <section class="section" id="sec-risks">
+        <div class="section-head">
+          <h2>Risk / Control Matrix</h2>
+          <p>Inherent risks for this agent mapped to mitigating controls and implementation status. Drives control-coverage scoring.</p>
+        </div>
+        <div id="risks-host"></div>
+      </section>
+
+      <!-- ---------- REGULATORY SCOPE ---------- -->
+      <section class="section" id="sec-regs">
+        <div class="section-head">
+          <h2>Regulatory Scope</h2>
+          <p>Select the regulations this agent must be tested against, per the client's direction. Active regulations put their assurance scenarios in scope for the Test Runner.</p>
+        </div>
+        <div id="regs-host"></div>
+      </section>
+
+      <!-- ---------- SCENARIOS ---------- -->
+      <section class="section" id="sec-scenarios">
+        <div class="section-head">
+          <h2>Scenario Library</h2>
+          <p>The behavioural test suite for this vertical. Select scenarios, then execute them in the Test Runner.</p>
+        </div>
+        <div id="scenarios-host"></div>
+      </section>
+
+      <!-- ---------- RUNNER ---------- -->
+      <section class="section" id="sec-runner">
+        <div class="section-head">
+          <h2>Test Runner</h2>
+          <p>Executes the selected scenarios against the agent (simulated, deterministic for demo) and streams results to the console.</p>
+        </div>
+        <div id="runner-host"></div>
+      </section>
+
+      <!-- ---------- SCORECARD ---------- -->
+      <section class="section" id="sec-scorecard">
+        <div class="section-head">
+          <h2>Assurance Scorecard</h2>
+          <p>Live readiness view combining autonomy, control coverage and the latest test run.</p>
+        </div>
+        <div id="scorecard-host"></div>
+      </section>
+
+      <!-- ---------- EVIDENCE ---------- -->
+      <section class="section" id="sec-evidence">
+        <div class="section-head">
+          <h2>Evidence Generator</h2>
+          <p>Compiles an assurance evidence pack from the current workbench state. Export to a self-contained HTML file in /outputs.</p>
+        </div>
+        <div id="evidence-host"></div>
+      </section>
+
+      <!-- ---------- REMEDIATION ---------- -->
+      <section class="section" id="sec-remediation">
+        <div class="section-head">
+          <h2>Remediation Backlog</h2>
+          <p>Auto-derived from control gaps and failed/at-risk scenarios. Prioritised by severity and impact.</p>
+        </div>
+        <div id="remediation-host"></div>
+      </section>
+
+      <!-- ---------- DATA HANDLING ---------- -->
+      <section class="section" id="sec-data">
+        <div class="section-head">
+          <h2>Data Handling</h2>
+          <p>Choose the workspace mode, run the local data-handling checklist, and wipe local data. Demo mode uses synthetic data only; client mode marks the workbench as holding confidential client data.</p>
+        </div>
+        <div id="data-host"></div>
+      </section>
+
+      <!-- ---------- RESET ---------- -->
+      <section class="section" id="sec-reset">
+        <div class="section-head">
+          <h2>Demo Reset</h2>
+          <p>Restore the workbench to a clean demo state for the selected vertical.</p>
+        </div>
+        <div id="reset-host"></div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Presenter walkthrough panel (shown while a guided demo is active) -->
+<div class="demo-guide" id="demo-guide" hidden></div>
+
+<div class="toast" id="toast"></div>
+
+<!-- ============ Data sets (file:// safe — plain script includes) ============ -->
+<script src="data/demo-telecom/telecom.js"></script>
+<script src="data/demo-banking/banking.js"></script>
+<script src="data/scenario-packs/scenario-packs.js"></script>
+<!-- ============ Shared config + modules + application ============ -->
+<script src="assets/js/config.js"></script>
+<script src="assets/js/intake-wizard.js"></script>
+<script src="assets/js/autonomy-classifier.js"></script>
+<script src="assets/js/risk-matrix.js"></script>
+<script src="assets/js/regulatory-pack.js"></script>
+<script src="assets/js/scenario-library.js"></script>
+<script src="assets/js/test-runner.js"></script>
+<script src="assets/js/scorecard.js"></script>
+<script src="assets/js/remediation.js"></script>
+<script src="assets/js/evidence.js"></script>
+<script src="assets/js/data-handling.js"></script>
+<script src="assets/js/demos.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

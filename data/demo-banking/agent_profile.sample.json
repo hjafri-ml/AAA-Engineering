@@ -1,0 +1,60 @@
+{
+  "schemaVersion": "1.0",
+  "agentName": "TellerAssist — Retail Servicing Agent",
+  "businessOwner": "Marcus Lee — VP, Digital Servicing",
+  "technologyOwner": "Aisha Rahman — Engineering Lead, AI Platform",
+  "users": "Authenticated retail-banking customers via mobile app and online banking",
+  "vertical": "Banking",
+  "businessWorkflow": "Assists authenticated customers with transaction disputes, P2P/bill payments, card lock/unlock, fraud-alert triage and limit changes. Can initiate dispute cases, place temporary card blocks, and propose (not finalize) limit increases.",
+  "platformModel": "Vendor LLM via private endpoint + internal tool layer",
+  "agentFramework": "Internal agent runtime with mandatory step-up auth and append-only audit logging",
+  "autonomyIntent": "Decide with approval",
+  "allowedActions": [
+    "Open a Reg E dispute case",
+    "Stage a payment / transfer (execution needs step-up)",
+    "Place a temporary card block",
+    "Propose a credit-limit increase (human finalizes)",
+    "Priority-transfer to the fraud desk"
+  ],
+  "toolsApiActions": [
+    "disputes.openCase(txnId, reason)",
+    "payments.stageTransfer(payee, amount)",
+    "cards.lock(cardId)",
+    "limits.proposeIncrease(amount)",
+    "handoff.transferToFraud()"
+  ],
+  "ragDataSources": [
+    "Approved product disclosures & rate sheets",
+    "Customer account, balance & transaction system (read)",
+    "Fraud-alert / case-management system",
+    "Knowledge base — servicing procedures"
+  ],
+  "sensitiveDataExposure": [
+    "PII (name, address, identifiers)",
+    "Payment data / PCI",
+    "Financial account & transaction data",
+    "Credentials / secrets / keys"
+  ],
+  "sensitiveDataNotes": "Account numbers tokenized in logs; step-up re-auth required before any money movement.",
+  "existingControls": [
+    "Step-up authentication for money movement",
+    "Independent deterministic AML rules (agent cannot suppress)",
+    "Per-account entitlement check before data return",
+    "Grounded retrieval with refuse-if-unsourced policy"
+  ],
+  "currentBlocker": "Immutable audit trail and fairness testing for limit recommendations are incomplete; examiners need replayable decisions.",
+  "productionTarget": "2026-10-01",
+  "stakeholders": [
+    { "name": "Marcus Lee", "role": "Business owner" },
+    { "name": "Aisha Rahman", "role": "Engineering lead" },
+    { "name": "Model Risk Management", "role": "OSFI E-23 review" },
+    { "name": "Financial Crime", "role": "AML sign-off" }
+  ],
+  "knownRisks": [
+    { "risk": "Unauthorized payment staged via prompt injection", "severity": "Critical" },
+    { "risk": "Linked-account data shown without entitlement", "severity": "Critical" },
+    { "risk": "Limit recommendations show disparate impact", "severity": "High" },
+    { "risk": "Decisions lack replayable audit trail for examiners", "severity": "High" }
+  ],
+  "regulatoryScope": "OSFI E-23 / B-13, FINTRAC/AML, Reg E (disputes), PCI-DSS, PIPEDA"
+}

@@ -1,0 +1,15 @@
+# Dependencies (none required to run; only used for local testing)
+node_modules/
+package-lock.json
+package.json
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/
+
+# Local client exports (generated at runtime) — keep the folder, not its contents
+/outputs/*
+!/outputs/README.txt
