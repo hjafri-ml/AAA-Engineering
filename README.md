@@ -1,5 +1,11 @@
 # Agentic AI Assurance Workbench — Tier 1 (Workbench Lite)
 
+![Tier](https://img.shields.io/badge/Tier%201-Workbench%20Lite-0b1f3a)
+![Runtime](https://img.shields.io/badge/static-offline-1f9d57)
+![Dependencies](https://img.shields.io/badge/dependencies-none-16b3a6)
+![Browsers](https://img.shields.io/badge/Chrome%20%7C%20Edge-supported-2f6fed)
+![Classification](https://img.shields.io/badge/MobileLive-Internal-ff6a13)
+
 A fully static, offline web application for MobileLive's **Agentic AI Assurance Engineering** offer. It walks a team through a structured first-pass assurance review of an agentic AI system: intake, autonomy classification, risk/control mapping, scenario testing, scoring, evidence generation, and remediation planning.
 
 No server, no internet, no package install, no cloud. Open one file in Chrome or Edge and it runs.
