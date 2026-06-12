@@ -3,6 +3,16 @@ node_modules/
 package-lock.json
 package.json
 
+# Never commit SSH / key material
+GitKey
+GitKey.pub
+id_ed25519
+id_ed25519.pub
+id_rsa
+id_rsa.pub
+*.pem
+*.key
+
 # OS / editor cruft
 .DS_Store
 Thumbs.db
